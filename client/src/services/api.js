@@ -1,4 +1,11 @@
-const API_BASE = '/api';
+const BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_BASE = `${BASE_URL}/api`;
+
+export function assetUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http') || path.startsWith('data:') || path.startsWith('blob:')) return path;
+  return `${BASE_URL}${path}`;
+}
 
 function getToken() {
   return localStorage.getItem('giftora_token');

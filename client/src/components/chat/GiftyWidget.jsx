@@ -44,7 +44,8 @@ export default function GiftyWidget() {
 
     try {
       const token = localStorage.getItem('giftora_token');
-      const res = await fetch('/api/agent/chat', {
+      const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+      const res = await fetch(`${base}/api/agent/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

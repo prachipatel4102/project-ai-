@@ -111,7 +111,8 @@ export default function AdminPanel() {
     if (!url) return;
     const filename = url.split('/').pop();
     const token = localStorage.getItem('giftora_token');
-    const res = await fetch(`/api/admin/orders/download/${filename}`, {
+    const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+    const res = await fetch(`${base}/api/admin/orders/download/${filename}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return;
