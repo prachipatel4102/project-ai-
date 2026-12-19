@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)" rx="24"/>
+  <circle cx="300" cy="245" r="155" fill="#FFFFFF" opacity="0.72"/>
+  
+      <circle cx="300" cy="230" r="115" fill="#C9A24D" opacity="0.18"/>
+      <rect x="215" y="130" width="170" height="190" rx="20" fill="#FFFFFF" stroke="#C9A24D" stroke-width="4"/>
+      <circle cx="300" cy="205" r="46" fill="#FDE68A"/>
+      <path d="M240 290 L280 245 L312 275 L340 250 L365 290 Z" fill="#3B2314" opacity="0.7"/>
+      <rect x="195" y="325" width="210" height="42" rx="10" fill="#3B2314"/>
+      <rect x="225" y="340" width="150" height="8" rx="4" fill="#C9A24D"/>
+    
+  <text x="300" y="455" font-family="Georgia, serif" font-size="24" fill="#3B2314" text-anchor="middle" font-weight="bold">Warm Glow LED Acrylic Memory P</text>
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="15" fill="#6B5B5E" text-anchor="middle">Photo Frames and Collages</text>
+  <text x="300" y="542" font-family="Georgia, serif" font-size="12" fill="#C9A24D" text-anchor="middle" letter-spacing="3">GIFTORA ATELIER</text>
+</svg>

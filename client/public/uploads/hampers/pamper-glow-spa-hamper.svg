@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2E9"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)" rx="24"/>
+  <circle cx="300" cy="245" r="155" fill="#FFFFFF" opacity="0.72"/>
+  
+    <ellipse cx="300" cy="368" rx="125" ry="18" fill="#4A1525" opacity="0.12"/>
+    <rect x="185" y="195" width="230" height="160" rx="16" fill="#4A1525"/>
+    <rect x="172" y="168" width="256" height="42" rx="12" fill="#4A1525" stroke="#E86A58" stroke-width="3"/>
+    <rect x="282" y="168" width="36" height="187" fill="#E86A58"/>
+    <rect x="185" y="258" width="230" height="28" fill="#E86A58" opacity="0.9"/>
+    <path d="M300 168 C255 120, 225 155, 275 168 M300 168 C345 120, 375 155, 325 168" fill="none" stroke="#E86A58" stroke-width="10" stroke-linecap="round"/>
+  
+  <text x="300" y="455" font-family="Georgia, serif" font-size="24" fill="#4A1525" text-anchor="middle" font-weight="bold">Pamper &amp; Glow Spa Hamper f</text>
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="15" fill="#6B5B5E" text-anchor="middle">Gift Hampers</text>
+  <text x="300" y="542" font-family="Georgia, serif" font-size="12" fill="#E86A58" text-anchor="middle" letter-spacing="3">GIFTORA ATELIER</text>
+</svg>

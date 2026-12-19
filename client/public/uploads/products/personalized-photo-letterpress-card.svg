@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)" rx="24"/>
+  <circle cx="300" cy="245" r="155" fill="#FFFFFF" opacity="0.72"/>
+  
+      <rect x="195" y="140" width="210" height="230" rx="14" fill="#FFFFFF" stroke="#E86A58" stroke-width="5"/>
+      <rect x="215" y="160" width="170" height="190" rx="8" fill="none" stroke="#831843" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="300" cy="230" r="32" fill="#831843" opacity="0.15"/>
+      <text x="300" y="236" font-family="Georgia, serif" font-size="18" fill="#831843" text-anchor="middle" font-weight="bold">Best Wishes</text>
+    
+  <text x="300" y="455" font-family="Georgia, serif" font-size="24" fill="#831843" text-anchor="middle" font-weight="bold">Personalized Photo Letterpress</text>
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="15" fill="#6B5B5E" text-anchor="middle">Greeting Cards and Chocolates</text>
+  <text x="300" y="542" font-family="Georgia, serif" font-size="12" fill="#E86A58" text-anchor="middle" letter-spacing="3">GIFTORA ATELIER</text>
+</svg>

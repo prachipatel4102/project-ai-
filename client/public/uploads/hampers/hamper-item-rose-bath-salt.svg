@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE8D7"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)" rx="24"/>
+  <circle cx="300" cy="245" r="155" fill="#FFFFFF" opacity="0.72"/>
+  
+      <ellipse cx="300" cy="365" rx="95" ry="16" fill="#7C2D12" opacity="0.12"/>
+      <path d="M300 120 Q320 155 300 175 Q280 155 300 120 Z" fill="#F59E0B"/>
+      <rect x="297" y="170" width="6" height="18" fill="#4B5563"/>
+      <rect x="225" y="188" width="150" height="165" rx="18" fill="#E86A58"/>
+      <rect x="242" y="228" width="116" height="75" rx="10" fill="#FFFBF5"/>
+      <text x="300" y="270" font-family="Georgia, serif" font-size="16" fill="#7C2D12" text-anchor="middle" font-weight="bold">Aroma</text>
+    
+  <text x="300" y="455" font-family="Georgia, serif" font-size="24" fill="#7C2D12" text-anchor="middle" font-weight="bold">Himalayan Rose Bath Salt Jar</text>
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="15" fill="#6B5B5E" text-anchor="middle">Custom Cushions and Home Decor</text>
+  <text x="300" y="542" font-family="Georgia, serif" font-size="12" fill="#E86A58" text-anchor="middle" letter-spacing="3">GIFTORA ATELIER</text>
+</svg>
