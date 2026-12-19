@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F4F8"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)" rx="24"/>
+  <circle cx="300" cy="245" r="155" fill="#FFFFFF" opacity="0.72"/>
+  
+      <ellipse cx="300" cy="385" rx="75" ry="14" fill="#1E3A5F" opacity="0.12"/>
+      <rect x="268" y="105" width="64" height="36" rx="8" fill="#C9A24D"/>
+      <rect x="255" y="140" width="90" height="24" rx="10" fill="#1E3A5F"/>
+      <rect x="242" y="160" width="116" height="215" rx="26" fill="#1E3A5F"/>
+      <rect x="260" y="210" width="80" height="110" rx="10" fill="#FFFBF5" opacity="0.18"/>
+      <text x="300" y="275" font-family="Georgia, serif" font-size="18" fill="#C9A24D" text-anchor="middle" font-weight="bold" transform="rotate(-90 300 265)">GIFTORA</text>
+    
+  <text x="300" y="455" font-family="Georgia, serif" font-size="24" fill="#1E3A5F" text-anchor="middle" font-weight="bold">Executive Welcome Kit (Diary, </text>
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="15" fill="#6B5B5E" text-anchor="middle">Corporate Gifts</text>
+  <text x="300" y="542" font-family="Georgia, serif" font-size="12" fill="#C9A24D" text-anchor="middle" letter-spacing="3">GIFTORA ATELIER</text>
+</svg>

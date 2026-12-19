@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+
+# Environment variables (keep secrets out of git!)
+.env
+server/.env
+.env.local
+
+# Local SQLite database
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

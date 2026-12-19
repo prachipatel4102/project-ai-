@@ -1,0 +1,255 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  role         String   @default("CUSTOMER") // CUSTOMER | ADMIN
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses      Address[]
+  importantDates ImportantDate[]
+  reviews        Review[]
+  wishlist       WishlistItem[]
+  cartItems      CartItem[]
+  orders         Order[]
+  tickets        SupportTicket[]
+  preferences    UserPreference[]
+  agentLogs      AgentLog[]
+}
+
+model Address {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  label     String  @default("Home")
+  fullName  String
+  phone     String
+  street    String
+  city      String
+  state     String
+  pincode   String
+  isDefault Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ImportantDate {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  title      String
+  personName String
+  relation   String
+  date       String   // YYYY-MM-DD or MM-DD
+  occasion   String
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  image       String?
+  products    Product[]
+}
+
+model Product {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  slug                String   @unique
+  description         String
+  price               Float
+  discountPrice       Float?
+  categoryId          Int
+  images              String   @default("[]") // JSON array of image URLs
+  stock               Int      @default(20)
+  isPersonalizable    Boolean  @default(false)
+  customizationConfig String?  // JSON: { maxTextLength, fonts, colors, allowPhoto, textPlaceholder }
+  occasions           String   @default("[]") // JSON array: ["Birthday", "Anniversary"]
+  recipients          String   @default("[]") // JSON array: ["Him", "Her", "Couples"]
+  tags                String   @default("[]") // JSON array of keywords
+  isHamper            Boolean  @default(false)
+  isHamperItem        Boolean  @default(false)
+  hamperItemType      String?  // BOX | ITEM | RIBBON | CARD | null
+  productionDays      Int      @default(1) // 1 for ready-made, 2-3 for personalized
+  popularity          Int      @default(0)
+  isTrending          Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  category   Category       @relation(fields: [categoryId], references: [id])
+  reviews    Review[]
+  wishlist   WishlistItem[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  userId    Int
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WishlistItem {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model CartItem {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  productId     Int
+  quantity      Int      @default(1)
+  customization String?  // JSON: { text, font, color, photoUrl, previewUrl, hamperDetails }
+  createdAt     DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Coupon {
+  id             Int       @id @default(autoincrement())
+  code           String    @unique
+  discountType   String    @default("PERCENT") // PERCENT | FLAT
+  discountValue  Float
+  minOrderAmount Float     @default(0)
+  maxDiscount    Float?
+  isActive       Boolean   @default(true)
+  expiresAt      DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model Order {
+  id                    Int      @id @default(autoincrement())
+  orderNumber           String   @unique
+  userId                Int
+  status                String   @default("Pending") // Pending | Design Approval | In Production | Packed | Shipped | Delivered | Cancelled
+  totalAmount           Float
+  discountAmount        Float    @default(0)
+  finalAmount           Float
+  couponCode            String?
+  paymentMethod         String   @default("COD") // RAZORPAY | COD
+  paymentStatus         String   @default("PENDING") // PENDING | PAID | FAILED
+  razorpayOrderId       String?
+  razorpayPaymentId     String?
+  shippingAddress       String   // JSON object
+  recipientName         String?
+  shipToDifferent       Boolean  @default(false)
+  preferredDeliveryDate String?
+  giftWrap              Boolean  @default(false)
+  giftMessage           String?
+  hidePriceOnInvoice    Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id])
+  items OrderItem[]
+}
+
+model OrderItem {
+  id            Int     @id @default(autoincrement())
+  orderId       Int
+  productId     Int
+  productName   String
+  quantity      Int
+  price         Float
+  customization String? // JSON: { text, font, color, photoUrl, previewUrl, hamperDetails }
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model BulkInquiry {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String
+  phone         String
+  company       String?
+  occasion      String
+  quantity      Int
+  budgetPerUnit Float?
+  message       String
+  status        String   @default("New") // New | Contacted | Quoted | Closed
+  createdAt     DateTime @default(now())
+}
+
+model SupportTicket {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  name       String
+  email      String
+  subject    String
+  message    String
+  source     String   @default("CONTACT") // CONTACT | GIFTY_ESCALATION | POLICY_FLAG
+  status     String   @default("Open") // Open | In Progress | Resolved
+  adminNotes String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model UserPreference {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  key       String
+  value     String
+  source    String   @default("USER") // USER | GIFTY
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+model AgentLog {
+  id                Int      @id @default(autoincrement())
+  sessionId         String
+  userId            Int?
+  userMessage       String
+  intent            String?
+  specialist        String?
+  toolsCalled       String   @default("[]") // JSON array
+  toolResults       String   @default("[]") // JSON array
+  finalAnswer       String
+  latencyMs         Int      @default(0)
+  tokenUsage        Int      @default(0)
+  feedback          String?  // UP | DOWN | null
+  occasionExtracted String?
+  budgetExtracted   Float?
+  isUnanswered      Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

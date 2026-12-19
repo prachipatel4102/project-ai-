@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFBF5;
+    color: #2D2426;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+.btn-primary {
+  @apply bg-maroon text-cream px-5 py-2.5 rounded-full font-medium hover:bg-maroon-light transition-all duration-200 shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2;
+}
+
+.btn-accent {
+  @apply bg-coral text-white px-5 py-2.5 rounded-full font-medium hover:opacity-90 transition-all duration-200 shadow-sm inline-flex items-center justify-center gap-2;
+}
+
+.btn-outline {
+  @apply border border-maroon/30 text-maroon px-5 py-2.5 rounded-full font-medium hover:bg-maroon hover:text-cream transition-all duration-200 inline-flex items-center justify-center gap-2;
+}
+
+.card-warm {
+  @apply bg-white rounded-2xl border border-gold/20 shadow-sm hover:shadow-md transition-all duration-300;
+}
